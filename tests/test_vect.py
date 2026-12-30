@@ -12,6 +12,9 @@ import pytest
 import re
 from pybroker.vect import (
     _aroon,
+    _flow,
+    _normalized_volume_index,
+    _on_balance_volume,
     adx,
     aroon_diff,
     aroon_down,
@@ -240,6 +243,19 @@ def test_atr_when_empty_then_empty():
             reactivity,
             (np.array([]), np.array([]), np.array([]), np.array([]), 5),
         ),
+        (_flow, (*[np.array([])] * 4, 5, 3.0, "intraday")),
+        (_flow, (*[np.array([])] * 4, 5, 0.0, "money_flow")),
+        (price_volume_fit, (np.array([]), np.array([]), 5)),
+        (volume_weighted_ma_ratio, (np.array([]), np.array([]), 5)),
+        (
+            _on_balance_volume,
+            (np.array([]), np.array([]), 5, 0, 0.6, "normalized"),
+        ),
+        (
+            _normalized_volume_index,
+            (np.array([]), np.array([]), 5, 0.5, "positive"),
+        ),
+        (volume_momentum, (np.array([]), 5)),
     ],
 )
 def test_empty_input_does_not_index_element_zero(fn, args):

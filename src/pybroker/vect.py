@@ -1471,6 +1471,8 @@ def _flow(
     assert lookback > 0
     assert smoothing >= 0
     n = len(close)
+    if not n:
+        return np.zeros(0)
     front_bad = lookback - 1
     for first_volume in range(n):
         if volume[first_volume] > 0:
@@ -1690,6 +1692,8 @@ def price_volume_fit(
     assert lookback > 0
     assert scale > 0
     n = len(close)
+    if not n:
+        return np.zeros(0)
     front_bad = lookback - 1
     for first_volume in range(n):
         if volume[first_volume] > 0:
@@ -1748,6 +1752,8 @@ def volume_weighted_ma_ratio(
     assert lookback > 0
     assert scale > 0
     n = len(close)
+    if not n:
+        return np.zeros(0)
     front_bad = lookback - 1
     for first_volume in range(n):
         if volume[first_volume] > 0:
@@ -1788,6 +1794,8 @@ def _on_balance_volume(
     assert delta_length >= 0
     assert scale > 0
     n = len(close)
+    if not n:
+        return np.zeros(0)
     front_bad = lookback
     for first_volume in range(n):
         if volume[first_volume] > 0:
@@ -1886,6 +1894,8 @@ def _normalized_volume_index(
     assert lookback > 0
     assert scale > 0
     n = len(close)
+    if not n:
+        return np.zeros(0)
     volatility_length = 2 * lookback
     if volatility_length < 250:
         volatility_length = 250
@@ -1989,6 +1999,8 @@ def volume_momentum(
     assert multiplier >= 1
     assert scale > 0
     n = len(volume)
+    if not n:
+        return np.zeros(0)
     if multiplier < 2:
         multiplier = 2
     long_length = short_length * multiplier
